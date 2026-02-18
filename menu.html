@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe-J | Food Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #F5A623;
+    --dark: #1a1a1a;
+    --darker: #111111;
+    --card: #242424;
+    --text: #e8e8e8;
+    --muted: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--darker);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #111 0%, #1e1e1e 50%, #111 100%);
+    text-align: center;
+    padding: 80px 20px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: var(--gold);
+    border-radius: 40% 60% 70% 30% / 30% 40% 60% 70%;
+    opacity: 0.15;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 150px; height: 150px;
+    background: var(--gold);
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    opacity: 0.1;
+  }
+  .hero-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 15vw, 130px);
+    line-height: 0.9;
+    letter-spacing: 4px;
+    color: #fff;
+  }
+  .hero h1 span {
+    color: var(--gold);
+    display: block;
+  }
+  .hero-sub {
+    margin-top: 20px;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* NAV */
+  .nav {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 20px 20px;
+    background: var(--dark);
+    border-bottom: 1px solid #2a2a2a;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    white-space: nowrap;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 8px 16px;
+    border: 1px solid #333;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .nav a:hover {
+    background: var(--gold);
+    color: #000;
+    border-color: var(--gold);
+  }
+
+  /* CONTAINER */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* SECTION */
+  .section { margin-bottom: 60px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    letter-spacing: 3px;
+    color: #fff;
+    background: var(--gold);
+    padding: 4px 20px 2px;
+    line-height: 1;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, #333, transparent);
+  }
+
+  /* MENU GRID */
+  .menu-grid {
+    display: grid;
+    gap: 2px;
+  }
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: var(--card);
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .menu-item:hover {
+    background: #2c2c2c;
+    border-left-color: var(--gold);
+    transform: translateX(4px);
+  }
+  .item-name {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text);
+  }
+  .item-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  /* TWO COLUMN LAYOUT */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+  @media (max-width: 600px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #444;
+    border-top: 1px solid #222;
+  }
+  footer span { color: var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section {
+    animation: fadeUp 0.5s ease forwards;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p class="hero-label">Est. in Indore</p>
+  <h1>Cafe<span>J</span></h1>
+  <p class="hero-sub">Food Menu &mdash; All Prices in INR</p>
+</div>
+
+<nav class="nav">
+  <a href="#sandwich">Sandwich</a>
+  <a href="#light-meal">Light Meal</a>
+  <a href="#paratha">Paratha</a>
+  <a href="#momos">Momos</a>
+  <a href="#pasta">Pasta</a>
+  <a href="#beverages">Beverages</a>
+  <a href="#chinese">Chinese</a>
+  <a href="#maggi">Maggi</a>
+  <a href="#rolls">Rolls & Wraps</a>
+  <a href="#pizza">Pizza</a>
+  <a href="#chaat">Chaat</a>
+  <a href="#main">Main</a>
+  <a href="#eggs">Eggs</a>
+  <a href="#nonveg">Non-Veg</a>
+</nav>
+
+<div class="container">
+
+  <!-- SANDWICH -->
+  <section class="section" id="sandwich">
+    <div class="section-header">
+      <div class="section-title">Sandwich</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item"><span class="item-name">Butter Toast</span><span class="item-price">₹50</span></div>
+      <div class="menu-item"><span class="item-name">Masala Sandwich</span><span class="item-price">₹60</span></div>
+      <div class="menu-item"><span class="item-name">Jam Butter</span><span class="item-price">₹70</span></div>
+      <div class="menu-item"><span class="item-name">Bombay Kacha Sandwich</span><span class="item-price">₹70</span></div>
+      <div class="menu-item"><span class="item-name">Veg Sandwich</span><span class="item-price">₹70</span></div>
+      <div class="menu-item"><span class="item-name">Cheese Chutney</span><span class="item-price">₹80</span></div>
+      <div class="menu-item"><span class="item-name">Garlic Cheese Chutney</span><span class="item-price">₹80</span></div>
+      <div class="menu-item"><span class="item-name">Veg Mayo Sandwich</span><span class="item-price">₹80</span></div>
+      <div class="menu-item"><span class="item-name">Corn Cheese Sandwich</span><span class="item-price">₹80</span></div>
+      <div class="menu-item"><span class="item-name">Double Cheese Sandwich</span><span class="item-price">₹90</span></div>
+      <div class="menu-item"><span class="item-name">Paneer Tikka Sandwich</span><span class="item-price">₹100</span></div>
+      <div class="menu-item"><span class="item-name">Club Sandwich</span><span class="item-price">₹100</span></div>
+    </div>
+  </section>
+
+  <!-- LIGHT MEAL + PARATHA -->
+  <div class="two-col">
+    <section class="section" id="light-meal">
+      <div class="section-header">
+        <div class="section-title">Light Meal</div>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Poha</span><span class="item-price">₹15</span></div>
+        <div class="menu-item"><span class="item-name">Samosa</span><span class="item-price">₹15</span></div>
+        <div class="menu-item"><span class="item-name">Kachori</span><span class="item-price">₹15</span></div>
+        <div class="menu-item"><span class="item-name">Aloo Bada</span><span class="item-price">₹15</span></div>
+        <div class="menu-item"><span class="item-name">Khanan</span><span class="item-price">₹40</span></div>
+        <div class="menu-item"><span class="item-name">Bhel</span><span class="item-price">₹60</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="paratha">
+      <div class="section-header">
+        <div class="section-title">Paratha</div>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Aloo Paratha</span><span class="item-price">₹40</span></div>
+        <div class="menu-item"><span class="item-name">Sev Paratha</span><span class="item-price">₹50</span></div>
+        <div class="menu-item"><span class="item-name">Mix Veg Paratha</span><span class="item-price">₹70</span></div>
+        <div class="menu-item"><span class="item-name">Cheese Aloo Paratha</span><span class="item-price">₹80</span></div>
+        <div class="menu-item"><span class="item-name">Paneer Paratha</span><span class="item-price">₹80</span></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MOMOS + PASTA -->
+  <div class="two-col">
+    <section class="section" id="momos">
+      <div class="section-header">
+        <div class="section-title">Momos</div>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Veg Momos</span><span class="item-price">₹60</span></div>
+        <div class="menu-item"><span class="item-name">Paneer Momos</span><span class="item-price">₹70</span></div>
+        <div class="menu-item"><span class="item-name">Veg Cheese Momos</span><span class="item-price">₹70</span></div>
+        <div class="menu-item"><span class="item-name">Tandoori Momos</span><span class="item-price">₹80</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="pasta">
+      <div class="section-header">
+        <div class="section-title">Pasta</div>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Red Sauce Pasta</span><span class="item-price">₹120</span></div>
+        <div class="menu-item"><span class="item-name">White Sauce Pasta</span><span class="item-price">₹120</span></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BEVERAGES -->
+  <section class="section" id="beverages">
+    <div class="section-header">
+      <div class="section-title">Beverages</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item"><span class="item-name">Tea</span><span class="item-price">₹15</span></div>
+      <div class="menu-item"><span class="item-name">Coffee</span><span class="item-price">₹25</span></div>
+      <div class="menu-item"><span class="item-name">Cold Coffee</span><span class="item-price">₹70</span></div>
+      <div class="menu-item"><span class="item-name">Cold Coffee with Ice-Cream</span><span class="item-price">₹80</span></div>
+      <div class="menu-item"><span class="item-name">Banana Shake</span><span class="item-price">₹90</span></div>
+      <div class="menu-item"><span class="item-name">Mango Shake</span><span class="item-price">₹90</span></div>
+      <div class="menu-item"><span class="item-name">Strawberry Shake</span><span class="item-price">₹90</span></div>
+      <div class="menu-item"><span class="item-name">Butter Scotch Shake</span><span class="item-price">₹90</span></div>
+      <div class="menu-item"><span class="item-name">Chocolate Shake</span><span class="item-price">₹90</span></div>
+      <div class="menu-item"><span class="item-name">Kit-Kat Shake</span><span class="item-price">₹90</span></div>
+      <div class="menu-item"><span class="item-name">Oreo Shake</span><span class="item-price">₹100</span></div>
+      <div class="menu-item"><span class="item-name">Vanilla Shake</span><span class="item-price">₹100</span></div>
+      <div class="menu-item"><span class="item-name">Double Chocolate Cold Coffee</span><span class="item-price">₹100</span></div>
+    </div>
+  </section>
+
+  <!-- CHINESE -->
+  <section class="section" id="chinese">
+    <div class="section-header">
+      <div class="section-title">Chinese</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item"><span class="item-name">Masala Corn</span><span class="item-price">₹80</span></div>
+      <div class="menu-item"><span class="item-name">Veg Noodles</span><span class="item-price">₹90</span></div>
+      <div class="menu-item"><span class="item-name">Chilli Garlic Noodles</span><span class="item-price">₹100</span></div>
+      <div class="menu-item"><span class="item-name">Garlic Fried Rice</span><span class="item-price">₹100</span></div>
+      <div class="menu-item"><span class="item-name">Hakka Noodles</span><span class="item-price">₹100</span></div>
+      <div class="menu-item"><span class="item-name">Dry Manchurian</span><span class="item-price">₹100</span></div>
+      <div class="menu-item"><span class="item-name">Crispy Corn</span><span class="item-price">₹100</span></div>
+      <div class="menu-item"><span class="item-name">Honey Chilli Potato</span><span class="item-price">₹100</span></div>
+      <div class="menu-item"><span class="item-name">Veg Fried Noodles</span><span class="item-price">₹120</span></div>
+      <div class="menu-item"><span class="item-name">Schezwan Fried Rice</span><span class="item-price">₹120</span></div>
+      <div class="menu-item"><span class="item-name">Gravy Manchurian</span><span class="item-price">₹120</span></div>
+      <div class="menu-item"><span class="item-name">Manchurian Fried Rice</span><span class="item-price">₹120</span></div>
+      <div class="menu-item"><span class="item-name">Paneer Fried Rice</span><span class="item-price">₹130</span></div>
+      <div class="menu-item"><span class="item-name">Dry Chilli Paneer</span><span class="item-price">₹150</span></div>
+      <div class="menu-item"><span class="item-name">Gravy Chilli Paneer</span><span class="item-price">₹150</span></div>
+    </div>
+  </section>
+
+  <!-- MAGGI + ROLLS -->
+  <div class="two-col">
+    <section class="section" id="maggi">
+      <div class="section-header">
+        <div class="section-title">Maggi</div>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Plain Maggi</span><span class="item-price">₹40</span></div>
+        <div class="menu-item"><span class="item-name">Double Masala Maggi</span><span class="item-price">₹50</span></div>
+        <div class="menu-item"><span class="item-name">Veg Masala Maggi</span><span class="item-price">₹70</span></div>
+        <div class="menu-item"><span class="item-name">Cheese Maggi</span><span class="item-price">₹70</span></div>
+        <div class="menu-item"><span class="item-name">Veg Cheese Maggi</span><span class="item-price">₹80</span></div>
+        <div class="menu-item"><span class="item-name">Cheese Corn Maggi</span><span class="item-price">₹80</span></div>
+        <div class="menu-item"><span class="item-name">Peri Peri Maggi</span><span class="item-price">₹90</span></div>
+        <div class="menu-item"><span class="item-name">Paneer Maggi</span><span class="item-price">₹90</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="rolls">
+      <div class="section-header">
+        <div class="section-title">Rolls & Wraps</div>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Veg Roll</span><span class="item-price">₹90</span></div>
+        <div class="menu-item"><span class="item-name">Veg Cheese Roll</span><span class="item-price">₹100</span></div>
+        <div class="menu-item"><span class="item-name">Corn Cheese Roll</span><span class="item-price">₹100</span></div>
+        <div class="menu-item"><span class="item-name">Paneer Kathi Roll</span><span class="item-price">₹100</span></div>
+        <div class="menu-item"><span class="item-name">Chinese Roll</span><span class="item-price">₹100</span></div>
+        <div class="menu-item" style="border-top: 1px solid #333; margin-top: 10px;"><span class="item-name" style="color:var(--gold);">Non-Veg Rolls</span></div>
+        <div class="menu-item"><span class="item-name">Egg Roll</span><span class="item-price">₹120</span></div>
+        <div class="menu-item"><span class="item-name">Chicken Roll</span><span class="item-price">₹150</span></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PIZZA + CHAAT -->
+  <div class="two-col">
+    <section class="section" id="pizza">
+      <div class="section-header">
+        <div class="section-title">Pizza</div>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Tomato Pizza</span><span class="item-price">₹100</span></div>
+        <div class="menu-item"><span class="item-name">Corn Pizza</span><span class="item-price">₹100</span></div>
+        <div class="menu-item"><span class="item-name">Veg Pizza</span><span class="item-price">₹100</span></div>
+        <div class="menu-item"><span class="item-name">Cheese Pizza</span><span class="item-price">₹120</span></div>
+        <div class="menu-item"><span class="item-name">Margherita Pizza</span><span class="item-price">₹120</span></div>
+        <div class="menu-item"><span class="item-name">Onion Capsicum Pizza</span><span class="item-price">₹120</span></div>
+        <div class="menu-item"><span class="item-name">Double Cheese Pizza</span><span class="item-price">₹140</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="chaat">
+      <div class="section-header">
+        <div class="section-title">Chaat</div>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Aloo Tikki Chaat</span><span class="item-price">₹60</span></div>
+        <div class="menu-item"><span class="item-name">Samosa Chaat</span><span class="item-price">₹60</span></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MAIN -->
+  <section class="section" id="main">
+    <div class="section-header">
+      <div class="section-title">Main Course</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item"><span class="item-name">Sev Tamatar</span><span class="item-price">₹100</span></div>
+      <div class="menu-item"><span class="item-name">Butter Khichdi</span><span class="item-price">₹100</span></div>
+      <div class="menu-item"><span class="item-name">Aloo Tamatar</span><span class="item-price">₹120</span></div>
+      <div class="menu-item"><span class="item-name">Kadai Paneer</span><span class="item-price">₹160</span></div>
+      <div class="menu-item"><span class="item-name">Punjabi Paneer</span><span class="item-price">₹160</span></div>
+      <div class="menu-item"><span class="item-name">Butter Paneer</span><span class="item-price">₹160</span></div>
+    </div>
+  </section>
+
+  <!-- EGGS + NON-VEG -->
+  <div class="two-col">
+    <section class="section" id="eggs">
+      <div class="section-header">
+        <div class="section-title">Eggs</div>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Boiled Egg</span><span class="item-price">₹12</span></div>
+        <div class="menu-item"><span class="item-name">Omelette</span><span class="item-price">₹40</span></div>
+        <div class="menu-item"><span class="item-name">Egg Benjo</span><span class="item-price">₹50</span></div>
+        <div class="menu-item"><span class="item-name">Bread Omelette</span><span class="item-price">₹50</span></div>
+        <div class="menu-item"><span class="item-name">Egg Chicken</span><span class="item-price">₹120</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="nonveg">
+      <div class="section-header">
+        <div class="section-title">Non-Veg</div>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Chilli Chicken</span><span class="item-price">₹180</span></div>
+        <div class="menu-item"><span class="item-name">Butter Chicken</span><span class="item-price">₹200</span></div>
+        <div class="menu-item"><span class="item-name">Kadai Chicken</span><span class="item-price">₹220</span></div>
+        <div class="menu-item"><span class="item-name">Punjabi Chicken</span><span class="item-price">₹220</span></div>
+      </div>
+    </section>
+  </div>
+
+</div>
+
+<footer>
+  <span>Cafe-J</span> &mdash; Food Menu &mdash; All prices inclusive of taxes
+</footer>
+
+</body>
+</html>
